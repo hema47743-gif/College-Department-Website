@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurelius University — Shape Your Future</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ─── CSS VARIABLES ─── */
+:root {
+  --navy:   #0b1a35;
+  --gold:   #c9a84c;
+  --gold-lt:#e8c96a;
+  --cream:  #faf6ef;
+  --white:  #ffffff;
+  --slate:  #4a5568;
+  --light:  #f0ebe1;
+  --accent: #1a3a6b;
+  --red:    #c0392b;
+  --shadow: 0 8px 40px rgba(11,26,53,0.13);
+  --radius: 12px;
+  --t:      0.35s cubic-bezier(.4,0,.2,1);
+}
+
+/* ─── RESET & BASE ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--navy);
+  overflow-x: hidden;
+}
+h1,h2,h3,h4 { font-family: 'Playfair Display', serif; }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ─── NAVBAR ─── */
+#navbar {
+  position: sticky; top: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5%;
+  height: 70px;
+  background: rgba(11,26,53,0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--gold);
+  transition: box-shadow var(--t);
+}
+#navbar.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.4); }
+.nav-brand {
+  display: flex; align-items: center; gap: 12px;
+}
+.nav-crest {
+  width: 42px; height: 42px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 20px;
+  background: rgba(201,168,76,0.12);
+}
+.nav-name { color: var(--white); }
+.nav-name span:first-child {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-weight: 700;
+  letter-spacing: .5px;
+}
+.nav-name span:last-child {
+  font-size: 0.65rem; color: var(--gold); letter-spacing: 2px; text-transform: uppercase;
+}
+.nav-links {
+  display: flex; gap: 6px; list-style: none; align-items: center;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.82);
+  font-size: 0.82rem; font-weight: 500;
+  padding: 6px 12px; border-radius: 6px;
+  letter-spacing: .3px;
+  transition: color var(--t), background var(--t);
+}
+.nav-links a:hover { color: var(--gold); background: rgba(201,168,76,0.1); }
+.nav-links .nav-apply {
+  background: var(--gold); color: var(--navy) !important;
+  font-weight: 600; padding: 7px 18px;
+  border-radius: 6px;
+}
+.nav-links .nav-apply:hover { background: var(--gold-lt); }
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px;
+}
+.hamburger span { width: 24px; height: 2px; background: var(--white); transition: var(--t); }
+.mobile-menu {
+  display: none; position: fixed; top: 70px; left: 0; right: 0;
+  background: rgba(11,26,53,0.98);
+  flex-direction: column; padding: 20px 5%;
+  border-top: 1px solid rgba(201,168,76,0.3);
+  z-index: 999;
+}
+.mobile-menu a {
+  color: var(--white); padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-size: 0.95rem;
+  transition: color var(--t);
+}
+.mobile-menu a:hover { color: var(--gold); }
+.mobile-menu.open { display: flex; }
+
+/* ─── HERO ─── */
+#home {
+  position: relative; min-height: 100vh;
+  display: flex; align-items: center;
+  background:
+    linear-gradient(135deg, rgba(11,26,53,0.88) 0%, rgba(26,58,107,0.75) 50%, rgba(11,26,53,0.92) 100%),
+    url('picture 1.jpg') center/cover no-repeat;
+  overflow: hidden;
+}
+.hero-decor {
+  position: absolute; inset: 0; pointer-events: none;
+}
+.hero-decor::before {
+  content:''; position: absolute;
+  top: -100px; right: -100px;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.2);
+}
+.hero-decor::after {
+  content:''; position: absolute;
+  bottom: -150px; left: -100px;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.12);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 760px; padding: 0 8%;
+  animation: heroFadeIn 1.1s ease both;
+}
+@keyframes heroFadeIn {
+  from { opacity:0; transform: translateY(30px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(201,168,76,0.18);
+  border: 1px solid rgba(201,168,76,0.5);
+  color: var(--gold);
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 2.5px;
+  text-transform: uppercase; padding: 6px 16px; border-radius: 50px;
+  margin-bottom: 22px;
+}
+.hero-badge::before { content: '✦'; font-size: 10px; }
+.hero-content h1 {
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  color: var(--white); line-height: 1.15;
+  margin-bottom: 8px;
+}
+.hero-content h1 em { color: var(--gold); font-style: normal; }
+.hero-tagline {
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  color: rgba(255,255,255,0.78);
+  font-style: italic;
+  margin-bottom: 10px;
+}
+.hero-est {
+  font-size: 0.8rem; color: rgba(255,255,255,0.5);
+  letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 36px;
+}
+.hero-est span { color: var(--gold); font-weight: 600; }
+.hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--gold); color: var(--navy);
+  padding: 14px 32px; border-radius: 8px;
+  font-weight: 700; font-size: 0.92rem; letter-spacing: .5px;
+  transition: background var(--t), transform var(--t), box-shadow var(--t);
+  cursor: pointer; border: none;
+}
+.btn-primary:hover {
+  background: var(--gold-lt);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(201,168,76,0.4);
+}
+.btn-outline {
+  background: transparent; color: var(--white);
+  padding: 14px 32px; border-radius: 8px;
+  font-weight: 600; font-size: 0.92rem;
+  border: 2px solid rgba(255,255,255,0.5);
+  transition: border-color var(--t), color var(--t), transform var(--t);
+  cursor: pointer;
+}
+.btn-outline:hover {
+  border-color: var(--gold); color: var(--gold);
+  transform: translateY(-2px);
+}
+.hero-scroll {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: rgba(255,255,255,0.45); font-size: 0.7rem; letter-spacing: 2px;
+  text-transform: uppercase; animation: bounce 2.5s infinite;
+}
+.hero-scroll::after {
+  content: '↓'; font-size: 1.2rem; color: var(--gold);
+}
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(6px); }
+}
+
+/* ─── SECTION COMMON ─── */
+section { padding: 90px 8%; }
+.section-label {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 10px;
+}
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--navy); line-height: 1.2;
+  margin-bottom: 14px;
+}
+.section-line {
+  width: 60px; height: 3px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  border-radius: 2px; margin-bottom: 48px;
+}
+.section-title em { color: var(--gold); font-style: normal; }
+
+/* ─── ABOUT ─── */
+#about { background: var(--white); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: center;
+}
+.about-img-wrap {
+  position: relative;
+}
+.about-img {
+  width: 100%; height: 420px; object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.about-badge-float {
+  position: absolute; bottom: -20px; right: -20px;
+  background: var(--navy);
+  color: var(--gold);
+  padding: 20px 24px; border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.about-badge-float .big { font-size: 2rem; font-weight: 700; font-family: 'Playfair Display', serif; }
+.about-badge-float small { font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: .8; }
+.about-text p { color: var(--slate); line-height: 1.8; margin-bottom: 20px; }
+.about-pillars {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 30px;
+}
+.pillar {
+  background: var(--cream); border-left: 3px solid var(--gold);
+  padding: 14px 18px; border-radius: 0 8px 8px 0;
+}
+.pillar strong { display: block; font-size: 0.88rem; margin-bottom: 4px; }
+.pillar span { font-size: 0.78rem; color: var(--slate); }
+
+/* ─── STATS ─── */
+#stats {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--accent) 100%);
+  padding: 70px 8%;
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 24px;
+}
+.stat-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(201,168,76,0.25);
+  border-radius: var(--radius);
+  padding: 36px 28px; text-align: center;
+  transition: transform var(--t), border-color var(--t);
+  position: relative; overflow: hidden;
+}
+.stat-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0; transition: opacity var(--t);
+}
+.stat-card:hover { transform: translateY(-6px); border-color: var(--gold); }
+.stat-card:hover::before { opacity: 1; }
+.stat-icon { font-size: 2.2rem; margin-bottom: 14px; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem; font-weight: 900; color: var(--gold);
+  line-height: 1;
+}
+.stat-suffix { font-size: 1.6rem; }
+.stat-label {
+  font-size: 0.8rem; color: rgba(255,255,255,0.65);
+  letter-spacing: 1.5px; text-transform: uppercase;
+  margin-top: 8px;
+}
+
+/* ─── COURSES ─── */
+#courses { background: var(--cream); }
+.filter-bar {
+  display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px;
+}
+.filter-btn {
+  padding: 8px 22px; border-radius: 50px;
+  border: 2px solid rgba(11,26,53,0.2);
+  background: transparent; color: var(--navy);
+  font-size: 0.82rem; font-weight: 600; cursor: pointer;
+  transition: var(--t);
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--navy); color: var(--gold);
+  border-color: var(--navy);
+}
+.courses-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 24px;
+}
+.course-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(11,26,53,0.07);
+  transition: transform var(--t), box-shadow var(--t), opacity var(--t);
+  opacity: 1;
+}
+.course-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 40px rgba(11,26,53,0.14);
+}
+.course-card.hidden { display: none; }
+.course-thumb {
+  height: 180px; position: relative; overflow: hidden;
+}
+.course-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.course-card:hover .course-thumb img { transform: scale(1.08); }
+.course-dept {
+  position: absolute; top: 12px; left: 12px;
+  background: var(--navy); color: var(--gold);
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; padding: 4px 12px; border-radius: 50px;
+}
+.course-body { padding: 22px; }
+.course-body h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.course-body p { font-size: 0.82rem; color: var(--slate); line-height: 1.7; margin-bottom: 16px; }
+.course-meta {
+  display: flex; gap: 16px;
+  font-size: 0.75rem; color: var(--slate); font-weight: 500;
+}
+.course-meta span::before { margin-right: 4px; }
+.course-meta .dur::before { content: '⏱'; }
+.course-meta .seats::before { content: '👥'; }
+.course-meta .fee::before { content: '₹'; }
+
+/* ─── ADMISSIONS ─── */
+#admissions { background: var(--white); }
+.adm-intro { max-width: 640px; margin-bottom: 40px; }
+.adm-intro p { color: var(--slate); line-height: 1.8; }
+.table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 36px;
+}
+table {
+  width: 100%; border-collapse: collapse;
+  font-size: 0.88rem;
+  min-width: 640px;
+}
+thead { background: var(--navy); color: var(--white); }
+th {
+  padding: 16px 20px; text-align: left;
+  font-family: 'DM Sans', sans-serif; font-weight: 600;
+  font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase;
+  cursor: pointer; user-select: none;
+  white-space: nowrap;
+  transition: background var(--t);
+}
+th:hover { background: var(--accent); }
+th .sort-icon { margin-left: 6px; opacity: .5; font-size: 0.7rem; }
+th.sort-asc .sort-icon::after { content: '▲'; }
+th.sort-desc .sort-icon::after { content: '▼'; }
+th:not(.sort-asc):not(.sort-desc) .sort-icon::after { content: '⇅'; }
+td {
+  padding: 15px 20px; border-bottom: 1px solid rgba(11,26,53,0.07);
+  color: var(--navy);
+}
+tbody tr:nth-child(even) td { background: var(--cream); }
+tbody tr:hover td { background: rgba(201,168,76,0.1); }
+.fee-cell { font-weight: 600; color: var(--accent); }
+.seats-cell { text-align: center; }
+.seats-badge {
+  display: inline-block; padding: 3px 12px;
+  border-radius: 50px; font-size: 0.75rem; font-weight: 600;
+}
+.seats-open { background: #d4edda; color: #155724; }
+.seats-limited { background: #fff3cd; color: #856404; }
+.seats-full { background: #f8d7da; color: #721c24; }
+.adm-cta-row {
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.adm-note { font-size: 0.82rem; color: var(--slate); font-style: italic; }
+
+/* ─── MODAL ─── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(11,26,53,0.75); backdrop-filter: blur(6px);
+  display: none; place-items: center;
+}
+.modal-overlay.open { display: grid; }
+.modal-box {
+  background: var(--white); border-radius: 16px;
+  padding: 44px 40px; max-width: 520px; width: 92%;
+  position: relative; animation: modalIn .3s ease both;
+  box-shadow: 0 24px 80px rgba(11,26,53,0.3);
+}
+@keyframes modalIn {
+  from { opacity:0; transform:scale(.92); }
+  to   { opacity:1; transform:scale(1); }
+}
+.modal-close {
+  position: absolute; top: 16px; right: 18px;
+  background: none; border: none; font-size: 1.4rem;
+  cursor: pointer; color: var(--slate); line-height: 1;
+}
+.modal-close:hover { color: var(--navy); }
+.modal-box h3 { font-size: 1.5rem; margin-bottom: 6px; }
+.modal-box p { font-size: 0.82rem; color: var(--slate); margin-bottom: 28px; }
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block; font-size: 0.8rem; font-weight: 600;
+  margin-bottom: 6px; color: var(--navy);
+}
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 12px 16px;
+  border: 1.5px solid rgba(11,26,53,0.18);
+  border-radius: 8px; font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem; transition: border-color var(--t);
+  background: var(--cream);
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  outline: none; border-color: var(--gold);
+  background: var(--white);
+}
+.form-group textarea { resize: vertical; min-height: 80px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field-err { font-size: 0.74rem; color: var(--red); margin-top: 4px; display: none; }
+
+/* ─── FACILITIES ─── */
+#facilities { background: var(--cream); }
+.facilities-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 24px;
+}
+.facility-card {
+  background: var(--white); border-radius: var(--radius);
+  padding: 36px 28px; text-align: center;
+  box-shadow: 0 2px 16px rgba(11,26,53,0.06);
+  transition: transform var(--t), box-shadow var(--t), background var(--t);
+  cursor: default;
+}
+.facility-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 48px rgba(11,26,53,0.15);
+  background: var(--navy);
+}
+.facility-icon {
+  font-size: 3rem; margin-bottom: 18px;
+  display: block; transition: transform var(--t);
+}
+.facility-card:hover .facility-icon { transform: scale(1.15) rotate(-5deg); }
+.facility-card h3 {
+  font-size: 1.05rem; margin-bottom: 10px;
+  transition: color var(--t);
+}
+.facility-card:hover h3 { color: var(--gold); }
+.facility-card p {
+  font-size: 0.82rem; color: var(--slate); line-height: 1.7;
+  transition: color var(--t);
+}
+.facility-card:hover p { color: rgba(255,255,255,0.65); }
+
+/* ─── GALLERY ─── */
+#gallery { background: var(--navy); }
+#gallery .section-title { color: var(--white); }
+#gallery .section-label { color: var(--gold); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 16px;
+}
+.gallery-item {
+  position: relative; overflow: hidden;
+  border-radius: var(--radius); cursor: pointer;
+  aspect-ratio: 4/3;
+}
+.gallery-item:nth-child(1) { grid-column: span 1; }
+.gallery-item:nth-child(6) { grid-column: span 1; }
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .7s ease;
+}
+.gallery-item:hover img { transform: scale(1.08); }
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(11,26,53,0.7), transparent);
+  opacity: 0; transition: opacity var(--t);
+  display: flex; align-items: flex-end; padding: 16px;
+  color: var(--white);
+  font-size: 0.82rem; font-weight: 500;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-zoom {
+  position: absolute; top: 12px; right: 12px;
+  background: rgba(255,255,255,0.2); color: var(--white);
+  width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 1rem; opacity: 0; transition: opacity var(--t);
+  backdrop-filter: blur(4px);
+}
+.gallery-item:hover .gallery-zoom { opacity: 1; }
+
+/* LIGHTBOX */
+.lightbox {
+  display: none; position: fixed; inset: 0; z-index: 3000;
+  background: rgba(0,0,0,0.92);
+  align-items: center; justify-content: center;
+}
+.lightbox.open { display: flex; }
+.lightbox-inner {
+  position: relative; max-width: 90vw; max-height: 90vh;
+}
+.lightbox-inner img {
+  max-width: 90vw; max-height: 82vh;
+  border-radius: 8px; object-fit: contain;
+  box-shadow: 0 0 80px rgba(201,168,76,0.2);
+}
+.lightbox-close {
+  position: absolute; top: -40px; right: 0;
+  background: none; border: none;
+  color: var(--white); font-size: 2rem; cursor: pointer;
+  line-height: 1;
+}
+.lightbox-close:hover { color: var(--gold); }
+.lightbox-caption {
+  text-align: center; color: rgba(255,255,255,0.6);
+  font-size: 0.82rem; margin-top: 12px;
+}
+.lightbox-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(255,255,255,0.1); color: var(--white);
+  border: none; width: 44px; height: 44px; border-radius: 50%;
+  font-size: 1.2rem; cursor: pointer; backdrop-filter: blur(4px);
+  transition: background var(--t);
+}
+.lightbox-nav:hover { background: rgba(201,168,76,0.35); }
+.lightbox-prev { left: -56px; }
+.lightbox-next { right: -56px; }
+
+/* ─── CONTACT ─── */
+#contact { background: var(--white); }
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+}
+.contact-info h3 { font-size: 1.4rem; margin-bottom: 24px; }
+.contact-detail {
+  display: flex; gap: 16px; align-items: flex-start;
+  margin-bottom: 20px;
+}
+.contact-icon {
+  width: 44px; height: 44px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--navy), var(--accent));
+  color: var(--gold); border-radius: 10px;
+  display: grid; place-items: center; font-size: 1.1rem;
+}
+.contact-detail-text strong { display: block; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; color: var(--slate); margin-bottom: 4px; }
+.contact-detail-text span { font-size: 0.92rem; color: var(--navy); line-height: 1.6; }
+.map-placeholder {
+  margin-top: 24px; border-radius: var(--radius);
+  overflow: hidden; height: 220px;
+  border: 2px solid rgba(11,26,53,0.1);
+}
+.map-placeholder iframe {
+  width: 100%; height: 100%; border: none;
+}
+.contact-form { }
+.contact-form h3 { font-size: 1.4rem; margin-bottom: 24px; }
+.form-success {
+  display: none; background: #d4edda; color: #155724;
+  padding: 14px 20px; border-radius: 8px;
+  font-size: 0.88rem; margin-top: 16px;
+  border-left: 4px solid #28a745;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--navy); color: rgba(255,255,255,0.65);
+  padding: 60px 8% 30px;
+}
+.footer-top {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px; margin-bottom: 48px;
+}
+.footer-brand .nav-name { margin-top: 16px; }
+.footer-brand .nav-name span:first-child { font-size: 1.15rem; color: var(--white); }
+.footer-brand p { font-size: 0.82rem; line-height: 1.8; margin-top: 14px; }
+.footer-col h4 { color: var(--gold); font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a { font-size: 0.83rem; transition: color var(--t); }
+.footer-col ul li a:hover { color: var(--gold); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+  font-size: 0.78rem;
+}
+.footer-bottom a { color: var(--gold); }
+.social-links { display: flex; gap: 12px; }
+.social-link {
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px; display: grid; place-items: center;
+  font-size: 1rem; transition: background var(--t), border-color var(--t);
+  cursor: pointer;
+}
+.social-link:hover { background: rgba(201,168,76,0.2); border-color: var(--gold); }
+
+/* ─── BACK TO TOP ─── */
+#btt {
+  position: fixed; bottom: 28px; right: 28px; z-index: 999;
+  width: 46px; height: 46px;
+  background: var(--gold); color: var(--navy);
+  border: none; border-radius: 12px;
+  font-size: 1.2rem; cursor: pointer;
+  box-shadow: 0 6px 24px rgba(201,168,76,0.4);
+  transition: opacity var(--t), transform var(--t);
+  opacity: 0; pointer-events: none;
+}
+#btt.visible { opacity: 1; pointer-events: all; }
+#btt:hover { transform: translateY(-3px); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .stats-grid { grid-template-columns: repeat(2,1fr); }
+  .courses-grid { grid-template-columns: repeat(2,1fr); }
+  .facilities-grid { grid-template-columns: repeat(2,1fr); }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .about-grid { gap: 36px; }
+}
+@media (max-width: 768px) {
+  section { padding: 60px 5%; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .about-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .courses-grid { grid-template-columns: 1fr; }
+  .facilities-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-item:nth-child(1), .gallery-item:nth-child(6) { grid-column: span 1; }
+  .footer-top { grid-template-columns: 1fr; gap: 28px; }
+  .form-row { grid-template-columns: 1fr; }
+  .lightbox-prev { left: -10px; }
+  .lightbox-next { right: -10px; }
+  .stats-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 480px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-item:nth-child(n) { grid-column: span 1; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ─── FADE-IN ANIMATION ─── */
+.fade-up {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<nav id="navbar">
+  <div class="nav-brand">
+    <div class="nav-crest">🎓</div>
+    <div class="nav-name">
+      <span>Aurelius University</span>
+      <span>Est. 2001 · Excellence in Education</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#facilities">Facilities</a></li>
+    <li><a href="#admissions">Admissions</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#admissions" class="nav-apply" onclick="openModal()">Apply Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMenu()">Home</a>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#courses" onclick="closeMenu()">Courses</a>
+  <a href="#facilities" onclick="closeMenu()">Facilities</a>
+  <a href="#admissions" onclick="closeMenu()">Admissions</a>
+  <a href="#gallery" onclick="closeMenu()">Gallery</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+  <a href="#admissions" onclick="openModal();closeMenu();" style="color:var(--gold);font-weight:700;">Apply Now →</a>
+</div>
+
+<!-- ─── HERO ─── -->
+<section id="home">
+  <div class="hero-decor"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Ranked #1 in South India 2026</div>
+    <h1>Shape Your  <em>Future</em><br>at Aurelius University</h1>
+    <p class="hero-tagline">"Learn Today, Lead Tomorrow"</p>
+   <p class="hero-est">Established <span>2001</span> &nbsp;·&nbsp; Recognised by UGC &nbsp;·&nbsp; NAAC A++ Accredited &nbsp;·&nbsp; NIRF Ranked Top 50 &nbsp;·&nbsp; 24,000+ Students &nbsp;·&nbsp; Chennai, Tamil Nadu</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('admissions').scrollIntoView({behavior:'smooth'});openModal()">Apply Now</button>
+      <button class="btn-outline" onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">Explore Courses</button>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap fade-up">
+      <img src="picture 2.jpg" alt="Campus" class="about-img">
+      <div class="about-badge-float">
+        <div class="big">25+</div>
+        <small>Years of<br>Excellence</small>
+      </div>
+    </div>
+    <div class="about-text fade-up">
+      <p class="section-label">Who We Are</p>
+      <h2 class="section-title">A Legacy of <em>Academic</em> Excellence</h2>
+      <div class="section-line"></div>
+      <p>Founded in 2001, Aurelius University has been the cradle of transformative education for over two decades. Our sprawling 180-acre campus in the heart of the city is home to 28 departments, world-class laboratories, and a vibrant community of scholars.</p>
+      <p>We blend rigorous academics with industry exposure, research, and holistic development — producing graduates who lead across sectors in India and abroad.</p>
+      <div class="about-pillars">
+        <div class="pillar"><strong>Research First</strong><span>50+ active research centres</span></div>
+        <div class="pillar"><strong>Industry Connect</strong><span>300+ corporate partners</span></div>
+        <div class="pillar"><strong>Global Reach</strong><span>45 international collaborations</span></div>
+        <div class="pillar"><strong>Holistic Growth</strong><span>100+ student clubs & societies</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── STATS ─── -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-card fade-up">
+      <div class="stat-icon">🎓</div>
+      <div class="stat-num"><span class="counter" data-target="24000">0</span><span class="stat-suffix">+</span></div>
+      <div class="stat-label">Total Students</div>
+    </div>
+    <div class="stat-card fade-up">
+      <div class="stat-icon">📚</div>
+      <div class="stat-num"><span class="counter" data-target="148">0</span><span class="stat-suffix">+</span></div>
+      <div class="stat-label">Courses Offered</div>
+    </div>
+    <div class="stat-card fade-up">
+      <div class="stat-icon">🏆</div>
+      <div class="stat-num"><span class="counter" data-target="25">0</span></div>
+      <div class="stat-label">Years of Excellence</div>
+    </div>
+    <div class="stat-card fade-up">
+      <div class="stat-icon">💼</div>
+      <div class="stat-num"><span class="counter" data-target="96">0</span><span class="stat-suffix">%</span></div>
+      <div class="stat-label">Placement Rate</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── COURSES ─── -->
+<section id="courses">
+  <p class="section-label">Academic Programmes</p>
+  <h2 class="section-title">Discover Your <em>Calling</em></h2>
+  <div class="section-line"></div>
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">All Courses</button>
+    <button class="filter-btn" data-filter="engineering">Engineering</button>
+    <button class="filter-btn" data-filter="arts">Arts & Humanities</button>
+    <button class="filter-btn" data-filter="commerce">Commerce & Management</button>
+    <button class="filter-btn" data-filter="science">Pure Science</button>
+  </div>
+  <div class="courses-grid" id="coursesGrid">
+
+    <div class="course-card fade-up" data-category="engineering">
+      <div class="course-thumb">
+        <img src="picture 3.jpg" alt="CS">
+        <span class="course-dept">Engineering</span>
+      </div>
+      <div class="course-body">
+        <h3>B.Tech Computer Science & Engineering</h3>
+        <p>Cutting-edge curriculum covering AI, cloud computing, cybersecurity, and full-stack development with industry mentors.</p>
+        <div class="course-meta">
+          <span class="dur">4 Years</span>
+          <span class="seats">60 Seats</span>
+          <span class="fee">₹1,50,000/yr</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card fade-up" data-category="engineering">
+      <div class="course-thumb">
+        <img src="picture 4.jpg" alt="ME">
+        <span class="course-dept">Engineering</span>
+      </div>
+      <div class="course-body">
+        <h3>B.Tech Mechanical Engineering</h3>
+        <p>Hands-on training in thermodynamics, robotics, CAD/CAM and advanced manufacturing technologies.</p>
+        <div class="course-meta">
+          <span class="dur">4 Years</span>
+          <span class="seats">60 Seats</span>
+          <span class="fee">₹1,60,000/yr</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card fade-up" data-category="engineering">
+      <div class="course-thumb">
+        <img src="picture 5.jpg" alt="Civil">
+        <span class="course-dept">Engineering</span>
+      </div>
+      <div class="course-body">
+        <h3>B.Tech Civil Engineering</h3>
+        <p>From structural design to sustainable construction, this programme shapes tomorrow's infrastructure leaders.</p>
+        <div class="course-meta">
+          <span class="dur">4 Years</span>
+          <span class="seats">60 Seats</span>
+          <span class="fee">₹1,60,000/yr</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card fade-up" data-category="arts">
+      <div class="course-thumb">
+        <img src="picture 6.webp" alt="English">
+        <span class="course-dept">Arts</span>
+      </div>
+      <div class="course-body">
+        <h3>BA English Literature & Media Studies</h3>
+        <p>Explore the power of language, storytelling, journalism and digital communication in a media-driven world.</p>
+        <div class="course-meta">
+          <span class="dur">3 Years</span>
+          <span class="seats">50 Seats</span>
+          <span class="fee">₹65,000/yr</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card fade-up" data-category="arts">
+      <div class="course-thumb">
+        <img src="picture 7.jpg" alt="Design">
+        <span class="course-dept">Arts</span>
+      </div>
+      <div class="course-body">
+        <h3>BFA Visual Communication & Design</h3>
+        <p>Develop your creative vision across graphic design, animation, UX/UI, and brand communication.</p>
+        <div class="course-meta">
+          <span class="dur">3 Years</span>
+          <span class="seats">40 Seats</span>
+          <span class="fee">₹70,000/yr</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card fade-up" data-category="commerce">
+      <div class="course-thumb">
+        <img src="picture 8.jpg" alt="BBA">
+        <span class="course-dept">Commerce</span>
+      </div>
+      <div class="course-body">
+        <h3>BBA Business Administration</h3>
+        <p>Build entrepreneurial acumen, leadership skills and management foundations for the modern business world.</p>
+        <div class="course-meta">
+          <span class="dur">3 Years</span>
+          <span class="seats">60 Seats</span>
+          <span class="fee">₹80,000/yr</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card fade-up" data-category="commerce">
+      <div class="course-thumb">
+        <img src="picture 9.webp" alt="BCom">
+        <span class="course-dept">Commerce</span>
+      </div>
+      <div class="course-body">
+        <h3>B.Com Finance & Accounting</h3>
+        <p>Comprehensive training in financial management, taxation, auditing and corporate governance.</p>
+        <div class="course-meta">
+          <span class="dur">3 Years</span>
+          <span class="seats">60 Seats</span>
+          <span class="fee">₹60,000/yr</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card fade-up" data-category="science">
+      <div class="course-thumb">
+        <img src="picture 10.jpeg" alt="BSc">
+        <span class="course-dept">Science</span>
+      </div>
+      <div class="course-body">
+        <h3>B.Sc Data Science & Statistics</h3>
+        <p>Master statistical modelling, machine learning, Python programming and data visualisation for data-driven careers.</p>
+        <div class="course-meta">
+          <span class="dur">3 Years</span>
+          <span class="seats">50 Seats</span>
+          <span class="fee">₹75,000/yr</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card fade-up" data-category="science">
+      <div class="course-thumb">
+        <img src="picture 11.jpg" alt="Biotech">
+        <span class="course-dept">Science</span>
+      </div>
+      <div class="course-body">
+        <h3>B.Sc Biotechnology</h3>
+        <p>Pioneer in life sciences through genetics, biochemistry, microbiology and pharmaceutical research.</p>
+        <div class="course-meta">
+          <span class="dur">3 Years</span>
+          <span class="seats">40 Seats</span>
+          <span class="fee">₹72,000/yr</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── ADMISSIONS ─── -->
+<section id="admissions">
+  <p class="section-label">Join Aurelius University</p>
+  <h2 class="section-title">Admissions <em>2026–27</em></h2>
+  <div class="section-line"></div>
+  <div class="adm-intro">
+    <p>Applications are now open for all undergraduate programmes. Limited seats available — secure yours today. Click any column header to sort the table.</p>
+  </div>
+  <div class="table-wrap fade-up">
+    <table id="feeTable">
+      <thead>
+        <tr>
+          <th onclick="sortTable(0)">Programme <span class="sort-icon"></span></th>
+          <th onclick="sortTable(1)">Department <span class="sort-icon"></span></th>
+          <th onclick="sortTable(2)">Duration <span class="sort-icon"></span></th>
+          <th onclick="sortTable(3)">Annual Fee (₹) <span class="sort-icon"></span></th>
+          <th onclick="sortTable(4)">Total Seats <span class="sort-icon"></span></th>
+          <th>Availability</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>B.Tech CSE</td><td>Engineering</td><td>4 Years</td><td class="fee-cell">1,50,000</td><td class="seats-cell">60</td><td class="seats-cell"><span class="seats-badge seats-limited">Limited</span></td></tr>
+        <tr><td>B.Tech Mechanical</td><td>Engineering</td><td>4 Years</td><td class="fee-cell">1,60,000</td><td class="seats-cell">60</td><td class="seats-cell"><span class="seats-badge seats-open">Open</span></td></tr>
+        <tr><td>B.Tech Civil</td><td>Engineering</td><td>4 Years</td><td class="fee-cell">1,60,000</td><td class="seats-cell">60</td><td class="seats-cell"><span class="seats-badge seats-open">Open</span></td></tr>
+        <tr><td>BA English Literature</td><td>Arts</td><td>3 Years</td><td class="fee-cell">65,000</td><td class="seats-cell">50</td><td class="seats-cell"><span class="seats-badge seats-open">Open</span></td></tr>
+        <tr><td>BFA Visual Communication</td><td>Arts</td><td>3 Years</td><td class="fee-cell">70,000</td><td class="seats-cell">40</td><td class="seats-cell"><span class="seats-badge seats-limited">Limited</span></td></tr>
+        <tr><td>BBA Business Administration</td><td>Commerce</td><td>3 Years</td><td class="fee-cell">80,000</td><td class="seats-cell">60</td><td class="seats-cell"><span class="seats-badge seats-limited">Limited</span></td></tr>
+        <tr><td>B.Com Finance</td><td>Commerce</td><td>3 Years</td><td class="fee-cell">60,000</td><td class="seats-cell">60</td><td class="seats-cell"><span class="seats-badge seats-open">Open</span></td></tr>
+        <tr><td>B.Sc Data Science</td><td>Science</td><td>3 Years</td><td class="fee-cell">75,000</td><td class="seats-cell">50</td><td class="seats-cell"><span class="seats-badge seats-full">Full</span></td></tr>
+        <tr><td>B.Sc Biotechnology</td><td>Science</td><td>3 Years</td><td class="fee-cell">72,000</td><td class="seats-cell">40</td><td class="seats-cell"><span class="seats-badge seats-open">Open</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="adm-cta-row">
+    <button class="btn-primary" onclick="openModal()">Apply Now — 2026 Intake</button>
+    <p class="adm-note">* Last date to apply: 30 August 2026. Entrance test: 15 September 2026.</p>
+  </div>
+</section>
+
+<!-- ─── FACILITIES ─── -->
+<section id="facilities">
+  <p class="section-label">Campus Life</p>
+  <h2 class="section-title">World-Class <em>Facilities</em></h2>
+  <div class="section-line"></div>
+  <div class="facilities-grid">
+    <div class="facility-card fade-up">
+      <img src="picture 12.avif" alt="Library">
+      <span class="facility-icon">📚</span>
+      <h3>Central Library</h3>
+      <p>Over 2,00,000 volumes, 500+ digital journals, 24/7 reading halls, and a dedicated research archive spanning 75 years.</p>
+    </div>
+    <div class="facility-card fade-up">
+      <img src="picture 13.jpg" alt="Laboratories">
+      <span class="facility-icon">🔬</span>
+      <h3>Advanced Laboratories</h3>
+      <p>32 state-of-the-art labs equipped with the latest instruments for engineering, biosciences, chemistry and computing research.</p>
+    </div>
+    <div class="facility-card fade-up">
+      <img src="picture 14.webp" alt="Sports Complex">
+      <span class="facility-icon">🏟️</span>
+      <h3>Sports Complex</h3>
+      <p>Olympic-size swimming pool, multi-sport courts, gym, indoor stadium and grounds for cricket, football and athletics.</p>
+    </div>
+    <div class="facility-card fade-up">
+       <img src="picture 15.jpg" alt="Residential Hostels">
+      <span class="facility-icon">🏠</span>
+      <h3>Residential Hostels</h3>
+      <p>Separate AC hostels for men and women with 24/7 security, mess, common rooms, and broadband connectivity.</p>
+    </div>
+    <div class="facility-card fade-up">
+      <img src="picture 16.webp" alt="Food Court & Cafeteria">
+      <span class="facility-icon">🍽️</span>
+      <h3>Food Court & Cafeteria</h3>
+      <p>Multi-cuisine food court serving 2,000+ students daily with hygienic, affordable meals and special dietary options.</p>
+    </div>
+    <div class="facility-card fade-up">
+      <img src="picture 17.webp" alt="Campus Wi-Fi & Tech">
+      <span class="facility-icon">📡</span>
+      <h3>Campus Wi-Fi & Tech</h3>
+      <p>10 Gbps fibre network, smart classrooms, e-learning portals, and 24/7 IT support across the entire 180-acre campus.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GALLERY ─── -->
+<section id="gallery">
+  <p class="section-label">Campus Snapshots</p>
+  <h2 class="section-title">Life at <em>Aurelius</em></h2>
+  <div class="section-line"></div>
+  <div class="gallery-grid" id="galleryGrid">
+    <div class="gallery-item fade-up" onclick="openLightbox(0)">
+      <img src="picture 1.jpg" alt="Main Building">
+      <div class="gallery-overlay">Main Administrative Building</div>
+      <div class="gallery-zoom">🔍</div>
+    </div>
+    <div class="gallery-item fade-up" onclick="openLightbox(1)">
+      <img src="picture 12.avif" alt="Library">
+      <div class="gallery-overlay">Central Library</div>
+      <div class="gallery-zoom">🔍</div>
+    </div>
+    <div class="gallery-item fade-up" onclick="openLightbox(2)">
+      <img src="picture 13.jpg" alt="Labs">
+      <div class="gallery-overlay">Research Laboratories</div>
+      <div class="gallery-zoom">🔍</div>
+    </div>
+    <div class="gallery-item fade-up" onclick="openLightbox(3)">
+      <img src="picture 14.webp" alt="Sports">
+      <div class="gallery-overlay">Sports Complex</div>
+      <div class="gallery-zoom">🔍</div>
+    </div>
+    <div class="gallery-item fade-up" onclick="openLightbox(4)">
+      <img src="picture 16.webp" alt="Cafeteria">
+      <div class="gallery-overlay">Campus Cafeteria</div>
+      <div class="gallery-zoom">🔍</div>
+    </div>
+    <div class="gallery-item fade-up" onclick="openLightbox(5)">
+      <img src="picture 18.jpg" alt="Convocation">
+      <div class="gallery-overlay">Annual Convocation Ceremony</div>
+      <div class="gallery-zoom">🔍</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <p class="section-label">Get In Touch</p>
+  <h2 class="section-title">We're Here to <em>Help</em></h2>
+  <div class="section-line"></div>
+  <div class="contact-grid">
+    <div class="contact-info fade-up">
+      <h3>Visit Us</h3>
+      <div class="contact-detail">
+        <div class="contact-icon">📍</div>
+        <div class="contact-detail-text">
+          <strong>Address</strong>
+          <span>Aurelius University Campus,<br>Anna Nagar West, Chennai – 600 040,<br>Tamil Nadu, India</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div class="contact-detail-text">
+          <strong>Phone</strong>
+          <span>+91 44 2626 0000 (Main)<br>+91 98765 43210 (Admissions Cell)</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-detail-text">
+          <strong>Email</strong>
+          <span>admissions@aureliusuniv.edu.in<br>info@aureliusuniv.edu.in</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">🕐</div>
+        <div class="contact-detail-text">
+          <strong>Office Hours</strong>
+          <span>Mon – Sat: 9:00 AM – 5:00 PM<br>Sunday: Closed</span>
+        </div>
+      </div>
+      <div class="map-placeholder">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.0737!2d80.2107!3d13.0878!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDA1JzE2LjEiTiA4MMKwMTInMzguNSJF!5e0!3m2!1sen!2sin!4v1234567890"
+          allowfullscreen="" loading="lazy" title="Campus Map">
+        </iframe>
+      </div>
+    </div>
+    <div class="contact-form fade-up">
+      <h3>Send a Message</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cName">Full Name *</label>
+          <input type="text" id="cName" placeholder="Your Name">
+          <div class="field-err" id="errName">Please enter your name.</div>
+        </div>
+        <div class="form-group">
+          <label for="cEmail">Email Address *</label>
+          <input type="email" id="cEmail" placeholder="you@email.com">
+          <div class="field-err" id="errEmail">Please enter a valid email.</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="cPhone">Phone Number</label>
+        <input type="tel" id="cPhone" placeholder="+91 98765 43210">
+      </div>
+      <div class="form-group">
+        <label for="cSubject">Subject *</label>
+        <select id="cSubject">
+          <option value="">Select a subject…</option>
+          <option>Admissions Enquiry</option>
+          <option>Course Information</option>
+          <option>Scholarship Query</option>
+          <option>Hostel Information</option>
+          <option>General Query</option>
+        </select>
+        <div class="field-err" id="errSubject">Please select a subject.</div>
+      </div>
+      <div class="form-group">
+        <label for="cMsg">Message *</label>
+        <textarea id="cMsg" rows="5" placeholder="Tell us how we can help you…"></textarea>
+        <div class="field-err" id="errMsg">Please enter your message.</div>
+      </div>
+      <button class="btn-primary" onclick="submitContact()" style="width:100%;">Send Message →</button>
+      <div class="form-success" id="contactSuccess">
+        ✅ Thank you! Your message has been sent. Our team will reply within 24 hours.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-brand">
+        <div class="nav-crest">🎓</div>
+        <div class="nav-name">
+          <span>Aurelius University</span>
+          <span>Est. 2001 · NAAC A++ . NIRF Ranked Top 50</span>
+        </div>
+      </div>
+      <p>Committed to nurturing minds, building character, and creating leaders since 2001. Proudly serving 24,000+ students across 28 departments.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#courses">Programmes</a></li>
+        <li><a href="#admissions">Admissions</a></li>
+        <li><a href="#facilities">Campus Life</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Academics</h4>
+      <ul>
+        <li><a href="#">Engineering</a></li>
+        <li><a href="#">Arts & Humanities</a></li>
+        <li><a href="#">Commerce</a></li>
+        <li><a href="#">Pure Science</a></li>
+        <li><a href="#">Research Centre</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Student Portal</a></li>
+        <li><a href="#">Examination Cell</a></li>
+        <li><a href="#">Scholarships</a></li>
+        <li><a href="#">Placement Cell</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2001 - 2026 Aurelius University. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a> | NIRF Ranked Top 50</span>
+    <div class="social-links">
+      
+      <a href="https://github.com/" target="_blank" class="social-link" title="GitHub">🐙</a>
+      <a href="https://www.linkedin.com/in/hemamalini-g-7043a0403/" target="_blank" class="social-link" title="LinkedIn">in</a>
+      
+    </div>
+  </div>
+</footer>
+
+<!-- ─── BACK TO TOP ─── -->
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<!-- ─── APPLY MODAL ─── -->
+<div class="modal-overlay" id="applyModal" onclick="handleModalClick(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3>Apply to Aurelius University</h3>
+    <p>Fill in your details and we'll reach out within 2 working days.</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="aName">Full Name *</label>
+        <input type="text" id="aName" placeholder="Your Full Name">
+        <div class="field-err" id="aErrName">Required.</div>
+      </div>
+      <div class="form-group">
+        <label for="aEmail">Email *</label>
+        <input type="email" id="aEmail" placeholder="your@email.com">
+        <div class="field-err" id="aErrEmail">Valid email required.</div>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="aPhone">Phone *</label>
+        <input type="tel" id="aPhone" placeholder="+91 XXXXX XXXXX">
+        <div class="field-err" id="aErrPhone">Required.</div>
+      </div>
+      <div class="form-group">
+        <label for="aCourse">Programme *</label>
+        <select id="aCourse">
+          <option value="">Select…</option>
+          <option>B.Tech CSE</option>
+          <option>B.Tech Mechanical</option>
+          <option>B.Tech Civil</option>
+          <option>BA English Literature</option>
+          <option>BFA Visual Communication</option>
+          <option>BBA Business Administration</option>
+          <option>B.Com Finance</option>
+          <option>B.Sc Data Science</option>
+          <option>B.Sc Biotechnology</option>
+        </select>
+        <div class="field-err" id="aErrCourse">Please select a programme.</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="aMsg">Why do you want to join Aurelius?</label>
+      <textarea id="aMsg" rows="3" placeholder="Tell us a bit about yourself…"></textarea>
+    </div>
+    <button class="btn-primary" onclick="submitApplication()" style="width:100%">Submit Application →</button>
+    <div class="form-success" id="applySuccess">
+      ✅ Application received! We'll contact you within 2 working days.
+    </div>
+  </div>
+</div>
+
+<!-- ─── LIGHTBOX ─── -->
+<div class="lightbox" id="lightbox" onclick="handleLightboxClick(event)">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <button class="lightbox-nav lightbox-prev" onclick="event.stopPropagation();changeLightbox(-1)">‹</button>
+    <img id="lightboxImg" src="" alt="">
+    <button class="lightbox-nav lightbox-next" onclick="event.stopPropagation();changeLightbox(1)">›</button>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
+<script>
+/* ─── GALLERY DATA ─── */
+const galleryData = [
+  { src: 'picture 1.jpg', caption: 'Main Administrative Building' },
+  { src: 'picture 12.avif', caption: 'Central Library' },
+  { src: 'picture 13.jpg', caption: 'Research Laboratories' },
+  { src: 'picture 14.webp', caption: 'Sports Complex' },
+  { src: 'picture 15.jpg', caption: 'Campus Cafeteria' },
+  { src: 'picture 18.jpg', caption: 'Annual Convocation Ceremony' },
+];
+let currentLightbox = 0;
+
+function openLightbox(i) {
+  currentLightbox = i;
+  document.getElementById('lightboxImg').src = galleryData[i].src;
+  document.getElementById('lightboxCaption').textContent = galleryData[i].caption;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function changeLightbox(dir) {
+  currentLightbox = (currentLightbox + dir + galleryData.length) % galleryData.length;
+  openLightbox(currentLightbox);
+}
+function handleLightboxClick(e) {
+  if (e.target === document.getElementById('lightbox')) closeLightbox();
+}
+document.addEventListener('keydown', e => {
+  const lb = document.getElementById('lightbox');
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') changeLightbox(-1);
+  if (e.key === 'ArrowRight') changeLightbox(1);
+});
+
+/* ─── NAVBAR SCROLL ─── */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  document.getElementById('btt').classList.toggle('visible', window.scrollY > 400);
+});
+
+/* ─── MOBILE MENU ─── */
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+/* ─── MODAL ─── */
+function openModal() {
+  document.getElementById('applyModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('applyModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function handleModalClick(e) {
+  if (e.target === document.getElementById('applyModal')) closeModal();
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); closeLightbox(); }
+});
+
+/* ─── ANIMATED COUNTERS ─── */
+function animateCounter(el) {
+  const target = +el.dataset.target;
+  const duration = 1800;
+  const step = target / (duration / 16);
+  let current = 0;
+  const timer = setInterval(() => {
+    current += step;
+    if (current >= target) { current = target; clearInterval(timer); }
+    el.textContent = Math.floor(current).toLocaleString('en-IN');
+  }, 16);
+}
+const statsObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.counter').forEach(animateCounter);
+      statsObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelector('#stats').querySelectorAll('.stat-card').forEach(card => {
+  statsObs.observe(card.closest('section') || document.getElementById('stats'));
+});
+// Trigger once for the stats section itself
+const statsSection = document.getElementById('stats');
+const statsTrigger = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) {
+    document.querySelectorAll('.counter').forEach(animateCounter);
+    statsTrigger.disconnect();
+  }
+}, { threshold: 0.2 });
+statsTrigger.observe(statsSection);
+
+/* ─── COURSE FILTER ─── */
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const filter = this.dataset.filter;
+    document.querySelectorAll('.course-card').forEach(card => {
+      const match = filter === 'all' || card.dataset.category === filter;
+      if (match) {
+        card.classList.remove('hidden');
+        card.style.animation = 'none';
+        requestAnimationFrame(() => {
+          card.style.animation = '';
+        });
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  });
+});
+
+/* ─── TABLE SORT ─── */
+let sortCol = -1, sortAsc = true;
+function sortTable(col) {
+  const table = document.getElementById('feeTable');
+  const tbody = table.tBodies[0];
+  const rows = Array.from(tbody.rows);
+  const ths = table.querySelectorAll('th');
+
+  if (sortCol === col) sortAsc = !sortAsc;
+  else { sortCol = col; sortAsc = true; }
+
+  ths.forEach((th, i) => {
+    th.classList.remove('sort-asc', 'sort-desc');
+    if (i === col) th.classList.add(sortAsc ? 'sort-asc' : 'sort-desc');
+  });
+
+  rows.sort((a, b) => {
+    let va = a.cells[col].textContent.trim().replace(/[₹,]/g,'');
+    let vb = b.cells[col].textContent.trim().replace(/[₹,]/g,'');
+    const na = parseFloat(va), nb = parseFloat(vb);
+    if (!isNaN(na) && !isNaN(nb)) return sortAsc ? na - nb : nb - na;
+    return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+  });
+  rows.forEach(r => tbody.appendChild(r));
+}
+
+/* ─── CONTACT FORM ─── */
+function validate(id, errId, check) {
+  const val = document.getElementById(id).value.trim();
+  const ok = check(val);
+  const err = document.getElementById(errId);
+  err.style.display = ok ? 'none' : 'block';
+  return ok;
+}
+function submitContact() {
+  const v1 = validate('cName',    'errName',    v => v.length > 0);
+  const v2 = validate('cEmail',   'errEmail',   v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+  const v3 = validate('cSubject', 'errSubject', v => v !== '');
+  const v4 = validate('cMsg',     'errMsg',     v => v.length > 10);
+  if (v1 && v2 && v3 && v4) {
+    document.getElementById('contactSuccess').style.display = 'block';
+    ['cName','cEmail','cPhone','cMsg'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('cSubject').selectedIndex = 0;
+  }
+}
+
+/* ─── APPLY FORM ─── */
+function submitApplication() {
+  const v1 = validate('aName',   'aErrName',   v => v.length > 0);
+  const v2 = validate('aEmail',  'aErrEmail',  v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+  const v3 = validate('aPhone',  'aErrPhone',  v => v.length > 0);
+  const v4 = validate('aCourse', 'aErrCourse', v => v !== '');
+  if (v1 && v2 && v3 && v4) {
+    document.getElementById('applySuccess').style.display = 'block';
+  }
+}
+
+/* ─── FADE-UP OBSERVER ─── */
+const fadeObs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      fadeObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => fadeObs.observe(el));
+</script>
+</body>
+</html>
